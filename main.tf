@@ -34,5 +34,13 @@ resource "aws_ebs_snapshot_import" "ebs_snapshot_imports" {
       upload_start = client_data.value.upload_start
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
